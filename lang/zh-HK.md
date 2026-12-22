@@ -1,4 +1,4 @@
-> 🌐 [简体中文](zh-CN.md) · **繁體中文** · [English](en.md) · [日本語](ja.md) · [한국어](ko.md) · [Deutsch](de.md) · [Français](fr.md) · [Español](es.md) · [Português](pt.md) · [Русский](ru.md) · [Polski](pl.md) · [Türkçe](tr.md)
+> 🌐 **繁體中文（香港）** · [English](en.md) · [简体中文](zh-CN.md) · [日本語](ja.md) · [한국어](ko.md) · [Deutsch](de.md) · [Français](fr.md) · [Español](es.md) · [Português](pt.md) · [Русский](ru.md) · [Polski](pl.md) · [Türkçe](tr.md)
 >
 > **[開啟自動切語官網 (GitHub Pages)](https://hicojuxy.github.io/eu5-1261-releases/?lang=zh-HK)** · [**下載最新正式版 (v1.1.8-hotfix.1)**](https://github.com/hicojuxy/eu5-1261-releases/releases/download/v1.1.8-hotfix.1/start_1261-v1.1.8-hotfix.1.zip) · [Steam 創意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3856894570) · [README](../README.md)
 
@@ -15,7 +15,7 @@
 
 | 1,270+ | 400+ | 14 | 800+ | 1,700+ | 12 |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| **領土國家**<br>2,428 國家定義 · 100% 專屬紋章 | **附庸與朝貢**<br>橫跨歐亞非美的封建與朝貢網絡 | **歷史局勢**<br>覆蓋羅馬、神羅、草原、東亞與印度 | **傳統時代革新**<br>涵蓋十三至十四世紀軍政與地方傳統 | **歷史與動態事件**<br>含 162 張專屬重繪事件插畫 | **語種門戶文檔**<br>另備繁體中文（香港）工坊補丁 |
+| **領土國家**<br>2,428 國家定義 · 100% 專屬紋章 | **附庸與朝貢**<br>橫跨歐亞非美的封建與朝貢網絡 | **歷史局勢**<br>覆蓋羅馬、神羅、草原、東亞與印度 | **傳統時代革新**<br>涵蓋十三至十四世紀軍政與地方傳統 | **歷史與動態事件**<br>含 162 張專屬重繪事件插畫 | **語種門戶文件**<br>另備繁體中文（香港）工坊補丁 |
 
 ## 重建 1261 年的世界
 
@@ -49,7 +49,7 @@
 ### 歐亞草原與東亞 (2)
 
 11. **大汗之爭** — 忽必烈與阿里不哥分別在開平與和林召開忽里勒台。北伐決戰還是切斷和林糧道、奉行大扎撒還是採納漢法，金帳與伊兒汗等西方諸兀魯思亦各自站隊。
-12. **襄樊之戰與天下正統** — 宋蒙兩軍在四川山城、荊襄漢水與江南門戶三道防線展開長年拉鋸。南宋整修車船水師、清查公田頒下死守詔；蒙古組建漢水水軍、徵召回回砲匠築壘封江。
+12. **襄樊之戰與天下正統** — 宋蒙兩軍在四川山城、荊襄漢水與江南門戶三道防線展開長年拉鋸。南宋整修車船水師、清查公田頒下死守詔；蒙古組建漢水水軍、徵召回回炮匠築壘封江。
 
 ### 日本與印度 (2)
 
@@ -88,11 +88,11 @@ v1.1.7 起內置互動式「開局總覽」與地區總冊，協助玩家快速�
 
 選一位君主開啟 1261 年的征程，在皇權、商路、外交與戰火之間寫下新的歷史。
 
-| # | Country / Realm | 1261 Ruler | Region | Campaign Overview |
+| # | 國家 / 政權 | 1261 年君主 | 戰區 | 簡介 |
 | :---: | :--- | :--- | :--- | :--- |
 | 1 | **羅馬帝國（拜占庭）** | 米海爾八世·巴列奧略 | 地中海 / 巴爾幹 | 重奪殘破的君士坦丁堡，在宮廷三方派系、約翰四世去留、安茹拉丁復辟與小亞細亞邊防之間謀求新羅馬中興。 |
 | 2 | **羅姆蘇丹國** | 基利傑阿爾斯蘭四世 | 安納托利亞 | 夾在伊兒汗國貢賦、權臣佩爾瓦內與西部土庫曼貝伊之間，決定塞爾柱王朝是借勢重整還是在群雄割據中新生。 |
-| 3 | **大蒙古國（大元）** | 大汗忽必烈 | 東亞 / 草原 | 先平定與阿里不哥的汗位之爭，再以漢水水師與回回砲攻破襄樊防線，建號大元並經略高麗與東海。 |
+| 3 | **大蒙古國（大元）** | 大汗忽必烈 | 東亞 / 草原 | 先平定與阿里不哥的汗位之爭，再以漢水水師與回回炮攻破襄樊防線，建號大元並經略高麗與東海。 |
 | 4 | **大宋（南宋）** | 宋理宗趙昀 | 東亞 / 江南 | 固守四川山城、荊襄渡口與江南水網三道防線，整頓公田與車船水師，力挽狂瀾收復汴梁並重鑄九州九鼎。 |
 | 5 | **普羅旺斯（安茹）** | 安茹的查理 | 西地中海 | 手握安茹、曼恩與普羅旺斯三伯國，靜候教宗召書南下爭奪西西里王冠，進而劍指君士坦丁堡的拉丁帝國舊夢。 |
 | 6 | **哈布斯堡伯國** | 伯爵魯道夫 | 神聖羅馬帝國 | 自施瓦本小邦起家，以婚約與外交撬動七位選帝侯，奪回奧地利與施蒂里亞，奠定百年神羅皇室基業。 |
@@ -124,7 +124,7 @@ v1.1.7 起內置互動式「開局總覽」與地區總冊，協助玩家快速�
 
 ![《紫袍與元老院》宮廷三方](../assets/screenshots/04_purple_and_senate.jpg)
 
-*軍隊、首都與元老院三方勢力與支持度實時博弈，左右皇儲繼承名分與朝堂政局。*
+*軍隊、首都與元老院三方勢力與支持度即時博弈，左右皇儲繼承名分與朝堂政局。*
 
 ### 《羅姆蘇丹國的存續》科尼亞朝堂
 
@@ -184,13 +184,13 @@ v1.1.7 起內置互動式「開局總覽」與地區總冊，協助玩家快速�
 | [1.0.1b](https://github.com/hicojuxy/eu5-1261-releases/releases/tag/v1.0.1b) | 《羅姆蘇丹國的存續》局勢上線 | 21 MiB | `54ae761b24ed…` | [ZIP](https://github.com/hicojuxy/eu5-1261-releases/releases/download/v1.0.1b/start_1261-v1.0.1b.zip) |
 | [1.0.1](https://github.com/hicojuxy/eu5-1261-releases/releases/tag/v1.0.1) | 《1261：裂土黎明》首次工坊發佈 | 21 MiB | `3edaca0fbe10…` | [ZIP](https://github.com/hicojuxy/eu5-1261-releases/releases/download/v1.0.1/start_1261-v1.0.1.zip) |
 
-📄 [檢視完整 SHA256SUMS.txt](../SHA256SUMS.txt)
+📄 [查看完整 SHA256SUMS.txt](../SHA256SUMS.txt)
 
 ## 手動安裝與相容說明
 
-1. 點擊上方版本表中的「ZIP」直達下載以 `start_1261-v` 開頭的壓縮包（切勿下載 GitHub 自動生成的 Source code，其不含模組本體）。
+1. 點擊上方版本表中的「ZIP」直達下載以 `start_1261-v` 開頭的壓縮檔（切勿下載 GitHub 自動生成的 Source code，其不含模組本體）。
 2. 完全退出《歐陸風雲 5》。若此前手動安裝過舊版，請先將舊的 `start_1261` 資料夾移出 `mod` 目錄，避免殘留舊檔引發異常。
-3. 將壓縮包內的 `start_1261` 資料夾完整解壓至下方目錄，並核對內部結構包含 `.metadata/metadata.json`、`in_game/`、`loading_screen/` 與 `main_menu/`。
+3. 將壓縮檔內的 `start_1261` 資料夾完整解壓至下方目錄，並核對內部結構包含 `.metadata/metadata.json`、`in_game/`、`loading_screen/` 與 `main_menu/`。
 4. 在啟動器播放集中僅啟用一份《1261：裂土黎明》。如同時訂閱了 Steam 創意工坊版本，請在使用手動版時取消勾選工坊版。切換版本建議新開戰役並保留舊存檔。
 
 ```text
@@ -214,7 +214,7 @@ Documents/Paradox Interactive/Europa Universalis V/mod/
 以下同作者模組均可與《1261：裂土黎明》搭配使用；本模組已整合《Roman East: Cities and Culture》核心內容，無需另行訂閱。
 
 - [**立法進程 (Legislative Process)**](https://steamcommunity.com/sharedfiles/filedetails/?id=3859218526) — 與各階層協商修正條款，爭取法案在議會中通過。
-- [**智慧建設與陸海軍託管 (Smarter Automation)**](https://steamcommunity.com/sharedfiles/filedetails/?id=3859222089) — 精細設定自動建設條件，戰時可將陸軍與艦隊交由 AI 協同指揮。
+- [**智能建設與陸海軍託管 (Smarter Automation)**](https://steamcommunity.com/sharedfiles/filedetails/?id=3859222089) — 精細設定自動建設條件，戰時可將陸軍與艦隊交由 AI 協同指揮。
 - [**俘虜系統和宗教拓展 (Captives & Religion)**](https://steamcommunity.com/sharedfiles/filedetails/?id=3853586588) — 贖回或交換戰俘，派遣朝聖者踏上旅途探尋聖物。
 - [**更多更好的奇觀 (More & Richer Wonders)**](https://steamcommunity.com/sharedfiles/filedetails/?id=3854622865) — 在世界各地興建與修復 375 座歷史建築奇觀。
 - [**繁體中文（香港）補丁**](https://steamcommunity.com/sharedfiles/filedetails/?id=3859589101)
