@@ -11,23 +11,45 @@
   var LANG_META = {};
   DATA.languages.forEach(function (l) { LANG_META[l.code] = l; });
 
-  var SYSTEM_ICONS = [
-    /* Constantinople / Dome */
-    '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20h16M6 20v-7a6 6 0 0 1 12 0v7"/><path d="M12 3v4M10 5h4M9 20v-4a3 3 0 0 1 6 0v4"/></svg>',
-    /* Mercenaries / Crossed Swords */
-    '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="M13 19l6-6M16 16l4 4M9.5 17.5 21 6V3h-3L6.5 14.5"/><path d="M11 19l-6-6M8 16l-4 4"/></svg>',
-    /* Cilicia & John IV / Crown */
-    '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 18 2-10 5 4 2-7 2 7 5-4 2 10H3z"/><path d="M5 21h14"/></svg>',
-    /* Nine Cauldrons / Vessel */
-    '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 9h14l-1.5 7.5a3 3 0 0 1-3 2.5h-5a3 3 0 0 1-3-2.5L5 9z"/><path d="M7 9V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3M8 19l-1 3M16 19l1 3M12 19v3"/></svg>',
-    /* Global Mechanics / Compass */
-    '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"/></svg>',
-    /* Campaign Guide / Scroll */
-    '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h2z"/><path d="M9 8h8M9 12h8M9 16h5"/></svg>'
-  ];
+  var DEFAULT_FLAGS = {
+    "zh-CN": "cn",
+    "zh-HK": "hk",
+    "zh-TW": "tw",
+    "en-US": "us",
+    "en-GB": "gb",
+    "en": "us",
+    "ja": "jp",
+    "ko": "kr",
+    "de": "de",
+    "fr": "fr",
+    "es": "es",
+    "pt": "pt",
+    "ru": "ru",
+    "pl": "pl",
+    "tr": "tr"
+  };
+
+  function getDefaultLang() {
+    if (DATA.i18n && DATA.i18n["en-US"]) return "en-US";
+    var keys = DATA.i18n ? Object.keys(DATA.i18n) : [];
+    return keys.length ? keys[0] : "en-US";
+  }
+
+  function getFlagCode(langMeta) {
+    if (langMeta && langMeta.flag) return langMeta.flag;
+    if (langMeta && langMeta.code && DEFAULT_FLAGS[langMeta.code]) {
+      return DEFAULT_FLAGS[langMeta.code];
+    }
+    return "us";
+  }
+
+  function resolveAvailable(code) {
+    if (code && DATA.i18n && DATA.i18n[code]) return code;
+    return null;
+  }
 
   var state = {
-    lang: "en",
+    lang: getDefaultLang(),
     theater: "all",
     lightboxIndex: -1
   };
@@ -50,28 +72,53 @@
       .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
   }
 
-  /* Language matching: ?lang= -> localStorage -> navigator.languages -> en */
+  /* Language matching: ?lang= -> localStorage -> navigator.languages -> en-US */
   function matchLocaleTag(rawTag) {
     if (!rawTag) return null;
     var tag = String(rawTag).trim().toLowerCase().replace(/_/g, "-");
     if (!tag) return null;
 
-    /* Exact match against supported codes */
+    /* 1. Exact match against SUPPORTED (case-insensitive) */
     for (var i = 0; i < SUPPORTED.length; i++) {
-      if (SUPPORTED[i].toLowerCase() === tag) return SUPPORTED[i];
+      if (SUPPORTED[i].toLowerCase() === tag) {
+        return resolveAvailable(SUPPORTED[i]);
+      }
     }
 
-    /* Chinese script/region precision */
-    if (tag === "zh-hk" || tag === "zh-tw" || tag === "zh-mo" || tag.indexOf("zh-hant") === 0) {
-      return "zh-HK";
+    /* 2. Legacy ?lang=en compatibility -> en-US */
+    if (tag === "en") {
+      return resolveAvailable("en-US") || resolveAvailable("en");
+    }
+
+    /* 3. Chinese script/region precision */
+    if (tag === "zh-tw" || tag.indexOf("hant-tw") !== -1) {
+      return resolveAvailable("zh-TW") || resolveAvailable("zh-HK") || resolveAvailable("zh-CN");
+    }
+    if (tag === "zh-hk" || tag === "zh-mo" || tag.indexOf("zh-hant") === 0) {
+      return resolveAvailable("zh-HK") || resolveAvailable("zh-TW") || resolveAvailable("zh-CN");
     }
     if (tag === "zh" || tag === "zh-cn" || tag === "zh-sg" || tag.indexOf("zh-hans") === 0 || tag.indexOf("zh-") === 0) {
-      return "zh-CN";
+      return resolveAvailable("zh-CN");
     }
 
+    /* 4. English regional precision */
+    if (
+      tag === "en-gb" ||
+      tag === "en-uk" ||
+      tag === "en-au" ||
+      tag === "en-nz" ||
+      tag === "en-ie" ||
+      tag === "en-za"
+    ) {
+      return resolveAvailable("en-GB") || resolveAvailable("en-US") || resolveAvailable("en");
+    }
+    if (tag === "en-us" || tag === "en-ca" || tag.indexOf("en-") === 0) {
+      return resolveAvailable("en-US") || resolveAvailable("en");
+    }
+
+    /* 5. Other languages by primary subtag */
     var primary = tag.split("-")[0];
     var map = {
-      en: "en",
       ja: "ja",
       ko: "ko",
       de: "de",
@@ -82,7 +129,7 @@
       pl: "pl",
       tr: "tr"
     };
-    return map[primary] || null;
+    return map[primary] ? resolveAvailable(map[primary]) : null;
   }
 
   function detectInitialLang() {
@@ -111,7 +158,7 @@
       if (matched) return matched;
     }
 
-    return "en";
+    return getDefaultLang();
   }
 
   var toastTimer = null;
@@ -147,6 +194,52 @@
     try { document.execCommand("copy"); } catch (e) {}
     document.body.removeChild(ta);
     showToast(okLabel);
+  }
+
+  /* Custom Flag Language Dropdown */
+  function isLangMenuOpen() {
+    var menu = el("lang-menu");
+    return menu && !menu.hidden;
+  }
+
+  function closeLangMenu() {
+    var menu = el("lang-menu");
+    var trigger = el("lang-trigger");
+    if (menu) menu.hidden = true;
+    if (trigger) trigger.setAttribute("aria-expanded", "false");
+  }
+
+  function openLangMenu() {
+    var menu = el("lang-menu");
+    var trigger = el("lang-trigger");
+    if (menu) menu.hidden = false;
+    if (trigger) trigger.setAttribute("aria-expanded", "true");
+  }
+
+  function renderLangDropdown(activeCode) {
+    var activeMeta = LANG_META[activeCode] || DATA.languages[0];
+    var flagCode = getFlagCode(activeMeta);
+
+    var triggerFlag = el("lang-trigger-flag");
+    var triggerLabel = el("lang-trigger-label");
+    if (triggerFlag) triggerFlag.src = "assets/flags/" + flagCode + ".svg";
+    if (triggerLabel) triggerLabel.textContent = activeMeta ? activeMeta.label : activeCode;
+
+    var menu = el("lang-menu");
+    if (!menu) return;
+    menu.innerHTML = DATA.languages.map(function (l) {
+      var isCurrent = l.code === activeCode;
+      var f = getFlagCode(l);
+      return (
+        '<li role="none">' +
+          '<button type="button" class="lang-option' + (isCurrent ? " active" : "") + '" role="option" aria-selected="' + (isCurrent ? "true" : "false") + '" data-lang-code="' + escapeHtml(l.code) + '">' +
+            '<img class="flag-icon" src="assets/flags/' + escapeHtml(f) + '.svg" alt="" width="20" height="14" />' +
+            '<span class="lang-option-label">' + escapeHtml(l.label) + '</span>' +
+            (isCurrent ? '<span class="lang-check" aria-hidden="true">&#10003;</span>' : "") +
+          '</button>' +
+        '</li>'
+      );
+    }).join("");
   }
 
   function renderSituations() {
@@ -204,12 +297,13 @@
   function renderAll(langCode) {
     state.lang = langCode;
     var d = DATA.i18n[langCode];
-    var meta = LANG_META[langCode];
+    var meta = LANG_META[langCode] || DATA.languages[0];
 
-    document.documentElement.lang = meta.html_lang;
+    document.documentElement.lang = (meta && meta.html_lang) ? meta.html_lang : langCode;
     document.title = d.title + " — Europa Universalis V";
-    el("lang-select").value = langCode;
     el("brand-title").textContent = d.title;
+
+    renderLangDropdown(langCode);
 
     /* Nav */
     var navLinks = document.querySelectorAll("[data-nav]");
@@ -257,13 +351,12 @@
     el("situations-desc").textContent = d.sections.situations_desc;
     renderSituations();
 
-    /* Systems */
+    /* Systems (clean cards without decorative icon boxes) */
     el("systems-title").textContent = d.sections.systems_title;
     el("systems-desc").textContent = d.sections.systems_desc;
-    el("systems-grid").innerHTML = d.systems.map(function (s, idx) {
+    el("systems-grid").innerHTML = d.systems.map(function (s) {
       return (
         '<article class="system-card">' +
-          '<div class="system-icon" aria-hidden="true">' + SYSTEM_ICONS[idx % SYSTEM_ICONS.length] + '</div>' +
           '<h3>' + escapeHtml(s.title) + '</h3>' +
           '<p>' + escapeHtml(s.body) + '</p>' +
         '</article>'
@@ -361,12 +454,15 @@
       );
     }).join("");
 
-    var commLinks = [
-      '<a class="btn btn-secondary" href="' + DATA.meta.workshopUrl + '" target="_blank" rel="noopener">' + escapeHtml(d.community.workshop_label) + "</a>",
-      '<a class="btn btn-ghost" href="' + DATA.meta.repoUrl + '/releases" target="_blank" rel="noopener">' + escapeHtml(d.community.releases_label) + "</a>"
-    ];
+    var commLinks = [];
+    if (d.community.show_discord && d.community.discord_label) {
+      var discordUrl = (DATA.meta && DATA.meta.discordUrl) || "https://discord.gg/bcSsCUYWF";
+      commLinks.push('<a class="btn btn-outline" href="' + discordUrl + '" target="_blank" rel="noopener">' + escapeHtml(d.community.discord_label) + "</a>");
+    }
+    commLinks.push('<a class="btn btn-outline" href="' + DATA.meta.workshopUrl + '" target="_blank" rel="noopener">' + escapeHtml(d.community.workshop_label) + "</a>");
+    commLinks.push('<a class="btn btn-outline" href="' + DATA.meta.repoUrl + '/releases" target="_blank" rel="noopener">' + escapeHtml(d.community.releases_label) + "</a>");
     if (d.community.show_hk_patch && d.community.hk_patch_label) {
-      commLinks.push('<a class="btn btn-ghost" href="' + DATA.meta.zhHkPatchUrl + '" target="_blank" rel="noopener">' + escapeHtml(d.community.hk_patch_label) + "</a>");
+      commLinks.push('<a class="btn btn-outline" href="' + DATA.meta.zhHkPatchUrl + '" target="_blank" rel="noopener">' + escapeHtml(d.community.hk_patch_label) + "</a>");
     }
     if (d.community.show_qq && d.community.qq_label) {
       commLinks.push('<span class="qq-badge">' + escapeHtml(d.community.qq_label) + "</span>");
@@ -379,7 +475,13 @@
     el("footer-note").textContent = d.footer;
     el("footer-langs").innerHTML = DATA.languages.map(function (l) {
       var cls = l.code === langCode ? ' class="active"' : "";
-      return '<a href="lang/' + l.file + '"' + cls + ' data-switch-lang="' + l.code + '">' + escapeHtml(l.label) + "</a>";
+      var flag = getFlagCode(l);
+      return (
+        '<a href="lang/' + escapeHtml(l.file) + '"' + cls + ' data-switch-lang="' + escapeHtml(l.code) + '">' +
+          '<img class="flag-icon-sm" src="assets/flags/' + escapeHtml(flag) + '.svg" alt="" width="16" height="11" />' +
+          '<span>' + escapeHtml(l.label) + '</span>' +
+        '</a>'
+      );
     }).join("");
 
     /* If lightbox is open while switching language, refresh its text */
@@ -389,7 +491,7 @@
   }
 
   function setLanguage(code, persist) {
-    if (!DATA.i18n[code]) code = "en";
+    if (!DATA.i18n[code]) code = getDefaultLang();
     if (persist) {
       try { window.localStorage.setItem(STORAGE_KEY, code); } catch (e) {}
       try {
@@ -402,15 +504,32 @@
   }
 
   function init() {
-    /* Populate language dropdown */
-    var sel = el("lang-select");
-    sel.innerHTML = DATA.languages.map(function (l) {
-      return '<option value="' + l.code + '">' + escapeHtml(l.label) + "</option>";
-    }).join("");
+    /* Custom language dropdown events */
+    var dropdown = el("lang-dropdown");
+    var trigger = el("lang-trigger");
+    var menu = el("lang-menu");
 
-    sel.addEventListener("change", function () {
-      setLanguage(sel.value, true);
-    });
+    if (trigger && menu) {
+      trigger.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (isLangMenuOpen()) closeLangMenu();
+        else openLangMenu();
+      });
+
+      menu.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-lang-code]");
+        if (!btn) return;
+        var code = btn.getAttribute("data-lang-code");
+        closeLangMenu();
+        setLanguage(code, true);
+      });
+
+      document.addEventListener("click", function (e) {
+        if (isLangMenuOpen() && dropdown && !dropdown.contains(e.target)) {
+          closeLangMenu();
+        }
+      });
+    }
 
     /* Mobile nav */
     var toggle = el("menu-toggle");
@@ -457,9 +576,19 @@
       if (state.lightboxIndex >= 0) openLightbox(state.lightboxIndex + 1);
     });
     document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        if (isLangMenuOpen()) {
+          closeLangMenu();
+          if (trigger) trigger.focus();
+          return;
+        }
+        if (state.lightboxIndex >= 0) {
+          closeLightbox();
+          return;
+        }
+      }
       if (state.lightboxIndex < 0) return;
-      if (e.key === "Escape") closeLightbox();
-      else if (e.key === "ArrowLeft") openLightbox(state.lightboxIndex - 1);
+      if (e.key === "ArrowLeft") openLightbox(state.lightboxIndex - 1);
       else if (e.key === "ArrowRight") openLightbox(state.lightboxIndex + 1);
     });
 

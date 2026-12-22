@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>1261: Dawn of a Fractured World — Europa Universalis V</title>
-  <meta name="description" content="1261: Dawn of a Fractured World — A grand campaign mod for Europa Universalis V (1.4.*) from 15 August 1261 to 31 December 1836. Available in 12 portal languages with direct release archives." />
+  <meta name="description" content="Grand campaign mod for Europa Universalis V (1.4.*), playable from 15 August 1261 to 31 December 1836." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="1261: Dawn of a Fractured World" />
-  <meta property="og:description" content="Grand campaign mod for Europa Universalis V (1.4.*). 1,270+ countries, 14 historical situations, 800+ advances, 1,700+ events, 12 portal languages." />
+  <meta property="og:description" content="Grand campaign mod for Europa Universalis V (1.4.*), playable from 15 August 1261 to 31 December 1836." />
   <meta property="og:image" content="https://hicojuxy.github.io/eu5-1261-releases/assets/cover.jpg" />
   <meta property="og:url" content="https://hicojuxy.github.io/eu5-1261-releases/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#0c0a09" />
+  <meta name="theme-color" content="#141413" />
   <link rel="icon" type="image/jpeg" href="assets/cover.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -38,12 +38,13 @@
       </nav>
 
       <div class="header-controls">
-        <div class="lang-picker">
-          <svg class="icon-globe" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <circle cx="12" cy="12" r="10"></circle>
-            <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-          </svg>
-          <select id="lang-select" aria-label="Select Language"></select>
+        <div class="lang-dropdown" id="lang-dropdown">
+          <button class="lang-trigger" id="lang-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Select Language">
+            <img class="flag-icon" id="lang-trigger-flag" src="assets/flags/us.svg" alt="" width="20" height="14" />
+            <span class="lang-trigger-label" id="lang-trigger-label">English (US)</span>
+            <span class="lang-caret" aria-hidden="true">&#9662;</span>
+          </button>
+          <ul class="lang-menu" id="lang-menu" role="listbox" aria-label="Languages" hidden></ul>
         </div>
         <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
           <span></span><span></span><span></span>
@@ -55,20 +56,18 @@
   <main>
     <!-- Hero -->
     <section class="hero">
-      <div class="hero-backdrop" aria-hidden="true"></div>
       <div class="container hero-grid">
         <div class="hero-art">
           <div class="cover-frame">
             <img src="assets/cover.jpg" alt="1261: Dawn of a Fractured World" width="1024" height="1024" />
-            <span class="corner tl"></span><span class="corner tr"></span>
-            <span class="corner bl"></span><span class="corner br"></span>
           </div>
         </div>
 
         <div class="hero-copy">
-          <div class="badge-row">
-            <span class="pill pill-purple" id="hero-eyebrow">Europa Universalis V · 1261 Grand Campaign</span>
-            <span class="pill pill-gold" id="hero-version-badge">v1.1.8-hotfix.1 · EU5 1.4.*</span>
+          <div class="hero-meta">
+            <span id="hero-eyebrow">Europa Universalis V · 1261 Grand Campaign</span>
+            <span class="meta-sep" aria-hidden="true">&middot;</span>
+            <span class="hero-version" id="hero-version-badge">v1.1.8-hotfix.1 (EU5 1.4.*)</span>
           </div>
           <h1 id="hero-title">1261: Dawn of a Fractured World</h1>
           <p class="hero-subtitle" id="hero-subtitle">Grand Campaign Mod for Europa Universalis V · 15 August 1261 – 31 December 1836</p>
@@ -76,13 +75,13 @@
           <p class="hero-lead" id="hero-lead"></p>
           <div class="hero-actions">
             <a class="btn btn-primary" id="hero-btn-download" href="https://github.com/hicojuxy/eu5-1261-releases/releases/download/v1.1.8-hotfix.1/start_1261-v1.1.8-hotfix.1.zip">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               <span id="hero-btn-download-text">Download Latest Release</span>
             </a>
-            <a class="btn btn-secondary" id="hero-btn-workshop" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3856894570" target="_blank" rel="noopener">
+            <a class="btn btn-outline" id="hero-btn-workshop" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3856894570" target="_blank" rel="noopener">
               <span id="hero-btn-workshop-text">Steam Workshop</span>
             </a>
-            <a class="btn btn-ghost" id="hero-btn-github" href="https://github.com/hicojuxy/eu5-1261-releases" target="_blank" rel="noopener">
+            <a class="btn btn-outline" id="hero-btn-github" href="https://github.com/hicojuxy/eu5-1261-releases" target="_blank" rel="noopener">
               <span id="hero-btn-github-text">GitHub Releases</span>
             </a>
           </div>
