@@ -11,8 +11,6 @@ Europa Universalis V (`1.4.*`) · 1261-08-15 — 1836-12-31 · Latest: `v1.1.8-h
 - **繁體中文（香港）補丁 / Traditional Chinese (HK) Patch:** https://steamcommunity.com/sharedfiles/filedetails/?id=3859589101
 - **Discord:** https://discord.gg/bcSsCUYWF
 
-[简体中文](lang/zh-CN.md) · [繁體中文（香港）](lang/zh-HK.md) · [繁體中文（臺灣）](lang/zh-TW.md) · [English (US)](lang/en-US.md) · [English (UK)](lang/en-GB.md) · [日本語](lang/ja.md) · [한국어](lang/ko.md) · [Deutsch](lang/de.md) · [Français](lang/fr.md) · [Español](lang/es.md) · [Português](lang/pt.md) · [Русский](lang/ru.md) · [Polski](lang/pl.md) · [Türkçe](lang/tr.md)
-
 ## 版本下載 / Release Downloads
 
 推薦下載 **`v1.1.8-hotfix.1`**。原始 `v1.1.8` 為歷史復原包，懸停「地區總冊」決議可能導致遊戲卡頓。  

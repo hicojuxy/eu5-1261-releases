@@ -407,6 +407,21 @@ img {
   color: var(--text-heading);
 }
 
+.btn-qq-hero {
+  background: rgba(197, 160, 89, 0.14);
+  border: 1px solid var(--accent);
+  color: #f3dfb2;
+}
+
+.btn-qq-hero:hover {
+  background: rgba(197, 160, 89, 0.24);
+  color: #fff;
+}
+
+[hidden] {
+  display: none !important;
+}
+
 /* Stats Strip — 5 Columns Desktop */
 .stats-strip {
   margin-top: 2.5rem;

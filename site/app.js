@@ -323,6 +323,30 @@
     el("hero-btn-workshop-text").textContent = d.hero.btn_workshop;
     el("hero-btn-github-text").textContent = d.hero.btn_github;
 
+    var heroQqBtn = el("hero-btn-qq");
+    var heroDiscordBtn = el("hero-btn-discord");
+    if (d.community && d.community.show_qq && d.community.qq_label) {
+      if (heroQqBtn) {
+        heroQqBtn.textContent = d.community.qq_label;
+        heroQqBtn.hidden = false;
+      }
+      if (heroDiscordBtn) {
+        heroDiscordBtn.hidden = true;
+      }
+    } else if (d.community && d.community.show_discord && d.community.discord_label) {
+      if (heroQqBtn) {
+        heroQqBtn.hidden = true;
+      }
+      if (heroDiscordBtn) {
+        heroDiscordBtn.href = (DATA.meta && DATA.meta.discordUrl) || "https://discord.gg/bcSsCUYWF";
+        heroDiscordBtn.textContent = d.community.discord_label;
+        heroDiscordBtn.hidden = false;
+      }
+    } else {
+      if (heroQqBtn) heroQqBtn.hidden = true;
+      if (heroDiscordBtn) heroDiscordBtn.hidden = true;
+    }
+
     /* Stats */
     el("stats-strip").innerHTML = d.stats.map(function (s) {
       return (
@@ -477,7 +501,7 @@
       var cls = l.code === langCode ? ' class="active"' : "";
       var flag = getFlagCode(l);
       return (
-        '<a href="lang/' + escapeHtml(l.file) + '"' + cls + ' data-switch-lang="' + escapeHtml(l.code) + '">' +
+        '<a href="?lang=' + escapeHtml(l.code) + '"' + cls + ' data-switch-lang="' + escapeHtml(l.code) + '">' +
           '<img class="flag-icon-sm" src="assets/flags/' + escapeHtml(flag) + '.svg" alt="" width="16" height="11" />' +
           '<span>' + escapeHtml(l.label) + '</span>' +
         '</a>'
@@ -605,6 +629,13 @@
       var d = DATA.i18n[state.lang];
       copyText("Documents/Paradox Interactive/Europa Universalis V/mod/", d.table.copied);
     });
+
+    var heroQqBtn = el("hero-btn-qq");
+    if (heroQqBtn) {
+      heroQqBtn.addEventListener("click", function () {
+        copyText("789302647", "已复制 QQ 群号：789302647");
+      });
+    }
 
     /* Footer quick language switch */
     el("footer-langs").addEventListener("click", function (e) {
