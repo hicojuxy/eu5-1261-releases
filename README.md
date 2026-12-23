@@ -1,6 +1,6 @@
 # 1261：裂土黎明 / 1261: Dawn of a Fractured World
 
-Europa Universalis V (`1.4.*`) · 1261-08-15 — 1836-12-31 · Stable `v1.1.8-hotfix.1` · Beta [v1.1.9-beta.2](https://github.com/hicojuxy/eu5-1261-releases/releases/tag/v1.1.9-beta.2)
+Europa Universalis V (`1.4.*`) · 1261-08-15 — 1836-12-31 · Stable [v1.1.9](https://github.com/hicojuxy/eu5-1261-releases/releases/tag/v1.1.9)
 
 《1261：裂土黎明》將《歐陸風雲 5》的開局日期移至 1261 年 8 月 15 日，可完整遊玩至 1836 年 12 月 31 日。模組按十三世紀史實重建全球疆界、君主世系、紋章地名與十四個歷史局勢，並從 1337 年起順暢銜接原版人物、事件與局勢。
 
@@ -13,14 +13,15 @@ Europa Universalis V (`1.4.*`) · 1261-08-15 — 1836-12-31 · Stable `v1.1.8-ho
 
 ## 版本下載 / Release Downloads
 
-推薦下載 **`v1.1.8-hotfix.1`**。原始 `v1.1.8` 為歷史復原包，懸停「地區總冊」決議可能導致遊戲卡頓。  
-**`v1.1.8-hotfix.1`** is recommended. The reconstructed `v1.1.8` edition can freeze when hovering over regional charter tooltips.
+推薦下載 **`v1.1.9`**。原始 `v1.1.8` 為歷史復原包，懸停「地區總冊」決議可能導致遊戲卡頓。
+**`v1.1.9`** is recommended. The reconstructed `v1.1.8` edition can freeze when hovering over regional charter tooltips.
 
 | 版本 / Version | 更新摘要 / Highlights | 體積 / Size | SHA-256 | 下載 / File |
 | :--- | :--- | :---: | :--- | :---: |
+| [1.1.9](https://github.com/hicojuxy/eu5-1261-releases/releases/tag/v1.1.9) **`推薦 / Recommended`** | 卡耶部落、宋元天命、伊兒汗國與東羅馬軍區 / The Kayı, the Mandate of Heaven, the Ilkhanate and the Roman themes | 446 MiB | `88c7f46f887e…` | [ZIP](https://github.com/hicojuxy/eu5-1261-releases/releases/download/v1.1.9/start_1261-v1.1.9.zip) |
 | [1.1.9-beta.2](https://github.com/hicojuxy/eu5-1261-releases/releases/tag/v1.1.9-beta.2) `測試版 / Beta` | 東羅馬與伊兒汗國財政調整 / Eastern Roman and Ilkhanate finances | 446 MiB | `78f8678d7f63…` | [ZIP](https://github.com/hicojuxy/eu5-1261-releases/releases/download/v1.1.9-beta.2/start_1261-v1.1.9-beta.2.zip) |
 | [1.1.9-beta.1](https://github.com/hicojuxy/eu5-1261-releases/releases/tag/v1.1.9-beta.1) `測試版 / Beta` | 卡耶部落、宋元天命與東羅馬改革 / Kayı, the Mandate of Heaven and Eastern Roman reforms | 446 MiB | `38a7456000e4…` | [ZIP](https://github.com/hicojuxy/eu5-1261-releases/releases/download/v1.1.9-beta.1/start_1261-v1.1.9-beta.1.zip) |
-| [1.1.8-hotfix.1](https://github.com/hicojuxy/eu5-1261-releases/releases/tag/v1.1.8-hotfix.1) **`推薦 / Recommended`** | 地區總冊與南宋文化修復（推薦日常遊玩） / Regional charters fix & Southern Song cultures (Recommended) | 446 MiB | `16eb99b14a7a…` | [ZIP](https://github.com/hicojuxy/eu5-1261-releases/releases/download/v1.1.8-hotfix.1/start_1261-v1.1.8-hotfix.1.zip) |
+| [1.1.8-hotfix.1](https://github.com/hicojuxy/eu5-1261-releases/releases/tag/v1.1.8-hotfix.1) | 地區總冊與南宋文化修復 / Regional charters fix & Southern Song cultures | 446 MiB | `16eb99b14a7a…` | [ZIP](https://github.com/hicojuxy/eu5-1261-releases/releases/download/v1.1.8-hotfix.1/start_1261-v1.1.8-hotfix.1.zip) |
 | [1.1.8](https://github.com/hicojuxy/eu5-1261-releases/releases/tag/v1.1.8) `復原包` | 東羅馬平衡調整 · 歷史復原包（不建議直接遊玩，請用 1.1.8-hotfix.1） / Eastern Roman balance changes · Reconstructed edition (Use 1.1.8-hotfix.1 instead) | 446 MiB | `80bfa788a3e0…` | [ZIP](https://github.com/hicojuxy/eu5-1261-releases/releases/download/v1.1.8/start_1261-v1.1.8.zip) |
 | [1.1.7-hotfix.1](https://github.com/hicojuxy/eu5-1261-releases/releases/tag/v1.1.7-hotfix.1) | 康拉丁與西西里王位事件線完善 / Conradin and the Sicilian crown event chain | 446 MiB | `1b7983ae8b2a…` | [ZIP](https://github.com/hicojuxy/eu5-1261-releases/releases/download/v1.1.7-hotfix.1/start_1261-v1.1.7-hotfix.1.zip) |
 | [1.1.7](https://github.com/hicojuxy/eu5-1261-releases/releases/tag/v1.1.7) | 互動式「開局總覽」與各國指引 / Interactive Campaign Guide & starting overview | 441 MiB | `2d63106c83b0…` | [ZIP](https://github.com/hicojuxy/eu5-1261-releases/releases/download/v1.1.7/start_1261-v1.1.7.zip) |
